@@ -1,166 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Colegio de Upi, Inc. — learning, character, and community.">
-  <meta name="theme-color" content="#092e50">
-  <title>Colegio de Upi, Inc. | Home</title>
-  <link rel="icon" href="assets/colegio-de-upi-logo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151d">
+<meta name="description" content="Kewe Boys — a place to keep the moments that matter.">
+<title>Kewe Boys | Memories That Stay</title>
+<style>
+:root{--bg:#0d1219;--panel:#151d27;--panel2:#1b2632;--gold:#e9bd72;--cream:#f4efe6;--muted:#a9b2bd;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(13,18,25,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#f3d49b,#b77c3e);display:grid;place-items:center;color:#18202a;font-weight:950;font-size:18px;box-shadow:0 5px 25px #e9bd7233}
+nav{display:flex;gap:28px;align-items:center}nav a{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.1em}nav a:hover{color:var(--gold)}.nav-cta{padding:10px 16px;border:1px solid #e9bd7270;border-radius:30px;color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:20px}
+.hero{padding:95px 0 80px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#a8793b22,transparent 42%),linear-gradient(180deg,#111923,#0d1219)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #e9bd7222;border-radius:50%;right:-90px;top:20px;box-shadow:0 0 0 35px #e9bd7208,0 0 0 75px #e9bd7205;pointer-events:none}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.04;letter-spacing:-.055em;margin:18px 0;max-width:760px}h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:590px;font-size:17px;margin:0 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:14px 22px;font-weight:800;cursor:pointer;transition:.2s;font-size:13px}.btn:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:#171d25}.secondary{border:1px solid var(--line);color:var(--cream);background:#ffffff08}
+.hero-note{margin-top:45px;color:#778391;font-size:12px;letter-spacing:.04em}
+section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0 0;letter-spacing:-.04em}.section-head p{color:var(--muted);max-width:440px;margin:0}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,#19232e,#121922);border-radius:18px}.service .num{color:var(--gold);font-size:12px;letter-spacing:.15em}.service h3{margin:13px 0 7px;font-size:19px}.service p{margin:0;color:var(--muted);font-size:14px}
+.upload-area{border:1px dashed #e9bd7270;border-radius:22px;padding:30px;background:linear-gradient(145deg,#19232e,#111820);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.upload-copy h3{font-size:25px;margin:8px 0}.upload-copy p{color:var(--muted);font-size:14px}.upload-box{border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;background:#0d141d}.upload-icon{font-size:34px;color:var(--gold)}.upload-box p{color:var(--muted);font-size:13px}.upload-box input{display:none}.upload-box label{display:inline-block;margin-top:8px;cursor:pointer}
+.notice{font-size:12px!important;color:#8794a2!important;margin-top:15px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}.memory{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);position:relative}.memory img{width:100%;height:230px;object-fit:cover;display:block;background:#202b36}.memory-info{padding:13px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center}.memory-info span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.delete{border:0;background:#ffffff10;color:#f0c7a0;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:11px}.empty{grid-column:1/-1;text-align:center;padding:38px 20px;border:1px solid var(--line);border-radius:16px;color:var(--muted);background:#ffffff04}
+.about{background:#111923;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-art{min-height:270px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#e9bd7240,transparent 35%),linear-gradient(135deg,#263340,#121923);display:grid;place-items:center;border:1px solid var(--line);font-size:80px;color:var(--gold)}.about p{color:var(--muted)}
+footer{padding:28px 0;color:#87919c;font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.creator{color:var(--gold);font-weight:800;border-bottom:1px solid #e9bd7270;padding-bottom:2px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e9bd72;color:#171d25;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:800;transition:.25s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#101720;padding:20px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}nav.open{display:flex}.menu{display:block}.hero{padding:72px 0 60px}.service-grid,.gallery{grid-template-columns:1fr 1fr}.upload-area,.about-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.memory img{height:180px}}
+@media(max-width:480px){.service-grid,.gallery{grid-template-columns:1fr}.memory img{height:230px}.upload-area{padding:20px}.nav{height:68px}nav{top:68px}}
+</style>
 </head>
 <body>
-  <div class="topline">
-    <div class="container topline-inner">
-      <span>COLEGIO DE UPI, INC.</span>
-      <span class="topline-note">Knowledge • Character • Service</span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Colegio de Upi home">
-        <img src="assets/colegio-de-upi-logo.jpg" alt="Colegio de Upi, Inc. school seal">
-        <span><strong>Colegio de Upi, Inc.</strong><small>Education for a brighter future</small></span>
-      </a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#admissions">Admissions</a>
-        <a href="#updates">Updates</a>
-        <a class="nav-cta" href="#contact">Contact us</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shape"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> WELCOME TO COLEGIO DE UPI</p>
-          <h1>Learn today.<br><em>Lead tomorrow.</em></h1>
-          <p class="hero-text">A place to discover your potential, build strong values, and prepare for a meaningful future.</p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#admissions">Explore admissions <span>→</span></a>
-            <a class="text-link" href="#about">Discover our school <span>↗</span></a>
-          </div>
-          <div class="hero-note"><span class="note-mark">✦</span><span><strong>Growing with purpose</strong><small>Knowledge, character, and community</small></span></div>
-        </div>
-        <div class="hero-art">
-          <div class="seal-frame"><img src="assets/colegio-de-upi-logo.jpg" alt="Official Colegio de Upi seal"></div>
-          <div class="since-tag"><strong>2015</strong><span>ESTABLISHED</span></div>
-          <div class="art-caption">A community<br>of lifelong learners.</div>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
-    </section>
-
-    <section class="intro section" id="about">
-      <div class="container intro-grid">
-        <div>
-          <p class="eyebrow">WHO WE ARE</p>
-          <h2>Education that<br><em>opens possibilities.</em></h2>
-        </div>
-        <div class="intro-copy">
-          <p class="lead">Colegio de Upi, Inc. is committed to creating a supportive learning environment where students can grow in knowledge, confidence, and character.</p>
-          <p>This website is the school's online welcome space. Explore the sections to learn about the school, review program information, and find out how to get in touch.</p>
-          <a class="under-link" href="#contact">Get in touch with our team <span>→</span></a>
-        </div>
-      </div>
-      <div class="container values-row">
-        <article class="value-card"><span class="value-number">01</span><div class="value-icon">✧</div><h3>Knowledge</h3><p>Encouraging curiosity, learning, and a lifelong love of discovery.</p></article>
-        <article class="value-card"><span class="value-number">02</span><div class="value-icon">◈</div><h3>Character</h3><p>Building responsibility, respect, integrity, and confidence.</p></article>
-        <article class="value-card"><span class="value-number">03</span><div class="value-icon">⌂</div><h3>Community</h3><p>Growing through meaningful connections and shared purpose.</p></article>
-      </div>
-    </section>
-
-    <section class="programs section" id="programs">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">LEARNING AT COLEGIO DE UPI</p><h2>Explore our <em>programs.</em></h2></div>
-          <p>Find the learning path that fits your goals. Please contact the school to confirm current offerings and enrollment availability.</p>
-        </div>
-        <div class="program-grid">
-          <article class="program-card program-feature">
-            <div class="program-top"><span>01 / LEARNING</span><span class="program-symbol">↗</span></div>
-            <div><h3>Academic<br>Programs</h3><p>Discover the school's current academic offerings and learning opportunities.</p></div>
-            <a href="#contact">Ask about programs <span>→</span></a>
-          </article>
-          <article class="program-card">
-            <div class="program-top"><span>02 / GROWTH</span><span class="program-symbol">✳</span></div>
-            <div><h3>Student<br>Development</h3><p>Learn about activities and opportunities that support student growth.</p></div>
-            <a href="#contact">Learn more <span>→</span></a>
-          </article>
-          <article class="program-card">
-            <div class="program-top"><span>03 / FUTURE</span><span class="program-symbol">◎</span></div>
-            <div><h3>School<br>Community</h3><p>Connect with the school community and take part in campus life.</p></div>
-            <a href="#contact">Connect with us <span>→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="admissions section" id="admissions">
-      <div class="container admissions-grid">
-        <div class="admissions-copy">
-          <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
-          <h2>Ready to take<br>the <em>next step?</em></h2>
-          <p>For the latest admission requirements, schedules, and enrollment instructions, please contact the school office directly. The checklist is a general guide only.</p>
-          <a class="button button-navy" href="#contact">Contact the school <span>→</span></a>
-        </div>
-        <div class="steps">
-          <div class="step"><span>01</span><div><h3>Make an inquiry</h3><p>Reach out to ask about grade levels, programs, and availability.</p></div></div>
-          <div class="step"><span>02</span><div><h3>Confirm requirements</h3><p>Request the official list of documents and admission requirements.</p></div></div>
-          <div class="step"><span>03</span><div><h3>Visit or apply</h3><p>Coordinate with the school office for the next steps in enrollment.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="updates section" id="updates">
-      <div class="container updates-inner">
-        <div><p class="eyebrow">FROM OUR SCHOOL</p><h2>News & <em>updates.</em></h2><p class="updates-copy">Check back here for school announcements, important dates, and community highlights.</p></div>
-        <div class="update-placeholder"><span class="update-icon">✦</span><div><strong>Announcements will appear here</strong><p>Official school updates can be added to this section by the website administrator.</p></div><span class="update-arrow">↗</span></div>
-      </div>
-    </section>
-
-    <section class="contact section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy">
-          <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
-          <h2>Let's start a<br><em>conversation.</em></h2>
-          <p>Have a question about admissions, programs, or school information? Send a message below or contact the school through its official channels.</p>
-          <div class="contact-detail"><span>✉</span><div><small>EMAIL / PHONE / ADDRESS</small><strong>School contact details to be added</strong><p>Replace this text with verified contact information.</p></div></div>
-        </div>
-        <form class="contact-form" id="contactForm">
-          <label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required>
-          <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
-          <label for="topic">What is your inquiry about?</label>
-          <select id="topic" name="topic"><option>Admissions</option><option>Academic programs</option><option>School information</option><option>Other</option></select>
-          <label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
-          <button class="button button-gold submit-button" type="submit">Prepare message <span>→</span></button>
-          <p class="form-note">This demo prepares an email in your email app; it does not send or store your message.</p>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-main">
-      <a class="footer-brand" href="#home"><img src="assets/colegio-de-upi-logo.jpg" alt=""><span><strong>Colegio de Upi, Inc.</strong><small>Knowledge • Character • Service</small></span></a>
-      <div class="footer-links"><a href="#about">About</a><a href="#programs">Programs</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a></div>
-      <a class="back-top" href="#home">BACK TO TOP ↑</a>
-    </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Colegio de Upi, Inc. All rights reserved.</span><span>Built for learning and community.</span></div>
-  </footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">K</span><span>KEWE BOYS</span></a>
+<nav id="nav"><a href="#home">HOME</a><a href="#service">SERVICE</a><a href="#about">ABOUT</a><a class="nav-cta" href="#memories">ADD MEMORY</a></nav>
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div class="eyebrow">A place for moments that matter</div>
+<h1>Some moments<br>deserve to <span>stay.</span></h1>
+<p>Welcome to Kewe Boys — a simple space to keep your favorite photos, celebrate shared memories, and look back on the moments that made you smile.</p>
+<div class="actions"><a class="btn primary" href="#memories">＋ Add a memory</a><a class="btn secondary" href="#about">Discover our story</a></div>
+<div class="hero-note">GOOD TIMES. REAL FRIENDSHIPS. MEMORIES THAT LAST.</div>
+</div></section>
+<section id="service"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">What you can do</div><h2>Made for memories.</h2></div><p>A little corner of the internet to collect the photos and moments you never want to forget.</p></div>
+<div class="service-grid">
+<div class="service"><div class="num">01 / UPLOAD</div><h3>Share a photo</h3><p>Choose a picture from your phone or computer and add it to your memory wall.</p></div>
+<div class="service"><div class="num">02 / REMEMBER</div><h3>Keep the moment</h3><p>See your saved photos in a clean gallery and revisit them whenever you like.</p></div>
+<div class="service"><div class="num">03 / PERSONAL</div><h3>No account needed</h3><p>No login and no sign-up. Open the page and start adding your memories.</p></div>
+</div>
+</div></section>
+<section id="memories"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Your memory wall</div><h2>Moments we keep.</h2></div><p>Every picture tells a story. Add one and make this space yours.</p></div>
+<div class="upload-area"><div class="upload-copy"><div class="eyebrow">Add to the collection</div><h3>Save a moment worth remembering.</h3><p>Upload a favorite photo. You can add more whenever you want, and remove any photo from this device at any time.</p><p class="notice">Privacy note: photos are saved only in this browser on this device. They are not uploaded to a public server or visible to other visitors.</p></div>
+<div class="upload-box"><div class="upload-icon">✧</div><strong>Drop a memory into your collection</strong><p>JPG, PNG, WEBP · up to 8 MB per image</p><label class="btn primary" for="photoInput">Choose image</label><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<div class="gallery" id="gallery"><div class="empty" id="empty">Your memory wall is waiting.<br>Upload your first photo to get started.</div></div>
+</div></section>
+<section class="about" id="about"><div class="wrap about-grid">
+<div><div class="eyebrow">A little about us</div><h2 style="font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.04em;margin:10px 0">Kewe Boys.<br><span style="color:var(--gold)">One bond, many memories.</span></h2><p>Kewe Boys is a space built around friendship, good times, and the memories that bring people together. Whether it is a special day, a random hangout, or a simple moment with friends, every memory deserves a place.</p><p>Keep it real. Keep it memorable.</p></div>
+<div class="about-art" aria-hidden="true">✦</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Kewe Boys. Made for memories.</span><a class="creator" href="https://www.facebook.com/share/1FYCU6gGRe/" target="_blank" rel="noopener noreferrer">Visit web creator ↗</a></div></footer>
+<div class="toast" id="toast">Memory saved on this device!</div>
+<script>
+const input=document.getElementById('photoInput'), gallery=document.getElementById('gallery'), empty=document.getElementById('empty'), toast=document.getElementById('toast');
+const DB_NAME='KeweBoysMemories', STORE='photos'; let db;
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function requestPromise(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);}
+async function render(){gallery.querySelectorAll('.memory').forEach(x=>x.remove());const items=await requestPromise(db.transaction(STORE).objectStore(STORE).getAll());empty.style.display=items.length?'none':'block';for(const item of items){const card=document.createElement('article');card.className='memory';const img=document.createElement('img');img.src=URL.createObjectURL(item.blob);img.alt='Saved memory';const info=document.createElement('div');info.className='memory-info';const label=document.createElement('span');label.textContent=item.name;const del=document.createElement('button');del.className='delete';del.textContent='Remove';del.addEventListener('click',async()=>{await requestPromise(db.transaction(STORE,'readwrite').objectStore(STORE).delete(item.id));render();showToast('Photo removed.');});info.append(label,del);card.append(img,info);gallery.append(card);}}
+input.addEventListener('change',async()=>{const file=input.files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){showToast('Please choose a JPG, PNG, or WEBP image.');input.value='';return;}if(file.size>8*1024*1024){showToast('That image is over 8 MB.');input.value='';return;}try{await requestPromise(db.transaction(STORE,'readwrite').objectStore(STORE).add({name:file.name,blob:file,created:Date.now()}));await render();showToast('Memory saved on this device!');}catch(e){showToast('Could not save. Device storage may be full.');}input.value='';});
+(async()=>{try{db=await openDB();await render();}catch(e){empty.textContent='Your browser does not support local photo storage. Try a recent version of Chrome.';}})();
+</script>
+</body></html>
